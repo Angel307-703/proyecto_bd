@@ -1,0 +1,318 @@
+/* =========================================================
+   inicio.css — Estilos para la página de Inicio
+   ========================================================= */
+
+:root {
+    --color-bg: #f1f5f9;
+    --color-surface: #ffffff;
+    --color-surface-alt: #f8fafc;
+    --color-text-main: #1e293b;
+    --color-text-muted: #64748b;
+    --color-heading: #0f172a;
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-border: #e2e8f0;
+    --color-input-border: #cbd5e1;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 65px;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-text-main);
+}
+
+.logo strong {
+    color: var(--color-primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--color-primary);
+}
+
+/* --- Principal --- */
+main {
+    flex: 1;
+    padding: 40px 20px;
+}
+
+/* --- Hero --- */
+.hero {
+    background-color: var(--color-surface);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    padding: 60px 30px;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background-color: #dbeafe;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 2.6rem;
+    color: var(--color-heading);
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.hero h1 strong {
+    color: var(--color-primary);
+}
+
+.hero p {
+    max-width: 560px;
+    margin: 0 auto 28px;
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+}
+
+.hero-acciones {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* --- Botones --- */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-guardar {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.btn-guardar:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-cancelar {
+    background-color: var(--color-border);
+    color: #475569;
+}
+
+.btn-cancelar:hover {
+    background-color: var(--color-input-border);
+}
+
+/* --- Encabezado de sección --- */
+.encabezado-principal {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.encabezado-principal h2 {
+    font-size: 1.7rem;
+    color: var(--color-heading);
+}
+
+.encabezado-principal p {
+    color: var(--color-text-muted);
+}
+
+/* --- Tarjetas --- */
+.tarjeta {
+    background-color: var(--color-surface);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: var(--shadow-md);
+}
+
+.tarjeta h2 {
+    font-size: 1.25rem;
+    color: var(--color-text-main);
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 8px;
+}
+
+/* --- Módulos --- */
+.modulos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.modulo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modulo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.icono {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    background-color: #dbeafe;
+    border-radius: 12px;
+}
+
+.modulo h3 {
+    font-size: 1.1rem;
+    color: var(--color-heading);
+}
+
+.modulo p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    flex: 1;
+}
+
+.enlace-modulo {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.enlace-modulo:hover {
+    color: var(--color-primary-hover);
+}
+
+.enlace-modulo.deshabilitado {
+    color: #94a3b8;
+    cursor: default;
+}
+
+/* --- Tecnologías --- */
+.tecnologias {
+    margin-bottom: 35px;
+}
+
+.lista-tec {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip {
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-main);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 20px;
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--color-heading);
+    color: #94a3b8;
+    padding: 20px 0;
+    margin-top: auto;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .hero {
+        padding: 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .nav-contenido {
+        height: auto;
+        min-height: 65px;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-around;
+        gap: 12px;
+    }
+}

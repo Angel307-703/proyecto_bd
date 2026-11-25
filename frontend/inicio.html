@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Tienda — Inicio</title>
+
+  <!-- Fuente moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="inicio.css" />
+</head>
+
+<body>
+  <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
+  <header class="navbar">
+    <div class="contenedor nav-contenido">
+      <a href="inicio.html" class="logo"> Mi<strong>Tienda</strong></a>
+      <nav class="nav-links">
+        <a href="inicio.html">Inicio</a>
+        <a href="index.html#productos">Productos</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <main class="contenedor">
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="etiqueta">Proyecto Formativo</span>
+      <h1>Bienvenido a Mi<strong>Tienda</strong></h1>
+      <p>Sistema para gestionar productos y mensajes de contacto, conectado a MySQL y Express.</p>
+      <div class="hero-acciones">
+        <a href="index.html" class="btn btn-guardar">Gestionar Productos</a>
+        <a href="contacto.html" class="btn btn-cancelar">Ir a Contacto</a>
+      </div>
+    </section>
+
+    <!-- MÓDULOS -->
+    <div class="encabezado-principal">
+      <h2>¿Qué puedes hacer aquí?</h2>
+      <p>Accede rápidamente a los módulos del sistema</p>
+    </div>
+
+    <section class="modulos">
+      <article class="tarjeta modulo">
+        <div class="icono"></div>
+        <h3>Gestión de Productos</h3>
+        <p>Registra, edita y elimina productos con su precio y stock disponible.</p>
+        <a href="index.html" class="enlace-modulo">Ir a Productos →</a>
+      </article>
+
+      <article class="tarjeta modulo">
+        <div class="icono"></div>
+        <h3>Centro de Contacto</h3>
+        <p>Envía y administra los mensajes recibidos desde el formulario de contacto.</p>
+        <a href="contacto.html" class="enlace-modulo">Ir a Contacto →</a>
+      </article>
+
+      <article class="tarjeta modulo">
+        <div class="icono"></div>
+        <h3>Base de Datos MySQL</h3>
+        <p>Toda la información se guarda de forma segura mediante una API con Node.js y Express.</p>
+        <span class="enlace-modulo deshabilitado">Backend conectado</span>
+      </article>
+    </section>
+
+    <!-- TECNOLOGÍAS -->
+    <section class="tarjeta tecnologias">
+      <h2>Tecnologías utilizadas</h2>
+      <div class="lista-tec">
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">Node.js</span>
+        <span class="chip">Express</span>
+        <span class="chip">MySQL</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIE DE PÁGINA (FOOTER) ===== -->
+  <footer class="footer">
+    <div class="contenedor footer-contenido">
+      <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
+    </div>
+  </footer>
+</body>
+
+</html>
