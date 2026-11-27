@@ -23,6 +23,7 @@
       <nav class="nav-links">
         <a href="index.html">Inicio</a>
         <a href="index.html#productos">Productos</a>
+        <a href="resenas.html">reseñas</a>
         <a href="contacto.html">Contacto</a>
       </nav>
     </div>
@@ -90,7 +91,12 @@
 
   <!-- Script CRUD de Contactos -->
   <script>
-    const API_URL = 'https://proyecto-bd-02gj.onrender.com';
+    const API_URL =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1' ||
+      window.location.protocol === 'file:'
+        ? 'http://localhost:3000'
+        : 'https://proyecto-bd-02gj.onrender.com';
 
     const form = document.getElementById('formularioContacto');
     const inputId = document.getElementById('contactoId');
@@ -108,7 +114,7 @@
     // 1. Obtener y mostrar mensajes (READ)
     async function cargarMensajes() {
       try {
-        const respuesta = await fetch(`${API_URL}/contactos`);
+        const respuesta = await fetch(`${API_URL}/contacto/mensajes`);
         const contactos = await respuesta.json();
 
         contenedorLista.innerHTML = '';
@@ -122,7 +128,7 @@
         }
 
         if (contactos.length === 0) {
-          contenedorLista.innerHTML = '<p style="color: #64748b;">No hay mensajes registrados.</p>';
+          contenedorLista.innerHTML = '<p style="color: #a1a1aa;">No hay mensajes registrados.</p>';
           return;
         }
 
@@ -134,9 +140,9 @@
             <div>
               <h3>${escapeHtml(c.asunto)}</h3>
               <p><strong>De:</strong> ${escapeHtml(c.nombre)} (${escapeHtml(c.correo)})</p>
-              <p style="margin-top: 8px; color: #334155;">${escapeHtml(c.mensaje)}</p>
+              <p style="margin-top: 8px; color: #d4d4d8;">${escapeHtml(c.mensaje)}</p>
               <small style="color: #94a3b8; display: block; margin-top: 8px;">
-                ${c.fecha ? new Date(c.fecha).toLocaleString('es-CO') : ''}
+                ${c.fecha_creacion ? new Date(c.fecha_creacion).toLocaleString('es-CO') : ''}
               </small>
             </div>
             <div class="acciones" style="margin-top: 12px;">
@@ -169,7 +175,9 @@
       };
 
       const esEdicion = Boolean(id);
-      const url = esEdicion ? `${API_URL}/contactos/${id}` : `${API_URL}/enviar-mensaje`;
+      const url = esEdicion
+        ? `${API_URL}/contacto/mensajes/${id}`
+        : `${API_URL}/contacto`;
       const metodo = esEdicion ? 'PUT' : 'POST';
 
       try {
@@ -224,7 +232,7 @@
       if (!confirm('¿Seguro que deseas eliminar este mensaje?')) return;
 
       try {
-        const respuesta = await fetch(`${API_URL}/contactos/${id}`, {
+        const respuesta = await fetch(`${API_URL}/contacto/mensajes/${id}`, {
           method: 'DELETE'
         });
 

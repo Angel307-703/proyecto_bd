@@ -23,6 +23,7 @@
       <nav class="nav-links">
         <a href="inicio.html">Inicio</a>
         <a href="#productos">Productos</a>
+        <a href="resenas.html">reseñas</a>
         <a href="contacto.html">Contacto</a>
       </nav>
     </div>
@@ -43,6 +44,7 @@
         <form id="formularioProducto">
           <!-- Campo oculto para almacenar el ID en caso de edición -->
           <input type="hidden" id="productoId" value="" />
+          <input type="hidden" id="imagenUrlActual" value="" />
 
           <div class="campo">
             <label for="nombre">Nombre del producto:</label>
@@ -59,10 +61,25 @@
             <input type="number" id="stock" placeholder="Ej: 10" required />
           </div>
 
-          <div class="acciones-form">
-            <button type="submit" id="btnGuardar" class="btn btn-guardar">Guardar Producto</button>
-            <button type="button" id="btnCancelar" class="btn btn-cancelar" style="display: none;">Cancelar</button>
+          <div class="campo">
+            <label for="imagenArchivo">Imagen del producto:</label>
+            <input type="file" id="imagenArchivo" accept="image/*" class="input-file" />
+            <small class="ayuda_campo">Puede elegir una imagen de la galeria</small>
           </div>
+
+          <!-- Vista previa de la imagen seleccionada -->
+          <div class="campo">
+            <label>Vista previa:</label>
+            <div id="contenedorVistaPrevia" class="vista-previa-contenedor" style="display: none;">
+              <img id="vistaPrevia" src="" alt="Vista previa del producto" />
+              <span id="textoVistaPrevia">Imagen Seleccionada</span>
+            </div>
+          </div>
+
+            <div class="acciones-form">
+              <button type="submit" id="btnGuardar" class="btn btn-guardar">Guardar Producto</button>
+              <button type="button" id="btnCancelar" class="btn btn-cancelar" style="display: none;">Cancelar</button>
+            </div>
         </form>
       </section>
 

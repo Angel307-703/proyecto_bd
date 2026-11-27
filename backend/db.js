@@ -19,7 +19,7 @@ const configuracion = {
 };
 
 // Si el host es remoto (TiDB Cloud), habilitar  el SSL automaticamente
-if (host !== "localhostt" && host !== "127.0.0.1") {
+if (host !== "localhost" && host !== "127.0.0.1") {
   configuracion.ssl = {
     minVersion: "TLSv1.2",
     rejectUnauhorized: true,

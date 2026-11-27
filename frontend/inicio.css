@@ -3,18 +3,18 @@
    ========================================================= */
 
 :root {
-    --color-bg: #f1f5f9;
-    --color-surface: #ffffff;
-    --color-surface-alt: #f8fafc;
-    --color-text-main: #1e293b;
-    --color-text-muted: #64748b;
-    --color-heading: #0f172a;
-    --color-primary: #2563eb;
-    --color-primary-hover: #1d4ed8;
-    --color-border: #e2e8f0;
-    --color-input-border: #cbd5e1;
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --color-bg: #000000;
+    --color-surface: #080808;
+    --color-surface-alt: #111111;
+    --color-text-main: #f3f4f6;
+    --color-text-muted: #a1a1aa;
+    --color-heading: #f9fafb;
+    --color-primary: #ef4444;
+    --color-primary-hover: #dc2626;
+    --color-border: #3f3f46;
+    --color-input-border: #52525b;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 * {
@@ -101,7 +101,7 @@ main {
 
 .etiqueta {
     display: inline-block;
-    background-color: #dbeafe;
+    background-color: #450a0a;
     color: var(--color-primary);
     font-size: 0.8rem;
     font-weight: 600;
@@ -164,7 +164,7 @@ main {
 
 .btn-cancelar {
     background-color: var(--color-border);
-    color: #475569;
+    color: #d4d4d8;
 }
 
 .btn-cancelar:hover {
@@ -229,7 +229,7 @@ main {
     align-items: center;
     justify-content: center;
     font-size: 1.6rem;
-    background-color: #dbeafe;
+    background-color: #450a0a;
     border-radius: 12px;
 }
 
@@ -283,7 +283,7 @@ main {
 
 /* --- Footer --- */
 .footer {
-    background-color: var(--color-heading);
+    background-color: #000000;
     color: #94a3b8;
     padding: 20px 0;
     margin-top: auto;

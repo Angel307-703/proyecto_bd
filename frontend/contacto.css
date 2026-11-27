@@ -4,20 +4,20 @@
 
 /* --- Variables Globales (Misma paleta que styles.css) --- */
 :root {
-    --color-bg: #f1f5f9;
-    --color-surface: #ffffff;
-    --color-surface-alt: #f8fafc;
-    --color-text-main: #1e293b;
-    --color-text-muted: #64748b;
-    --color-heading: #0f172a;
-    --color-primary: #2563eb;
-    --color-primary-hover: #1d4ed8;
-    --color-border: #e2e8f0;
-    --color-input-border: #cbd5e1;
-    --color-danger: #dc2626;
-    --color-danger-bg: #fee2e2;
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --color-bg: #000000;
+    --color-surface: #080808;
+    --color-surface-alt: #111111;
+    --color-text-main: #f3f4f6;
+    --color-text-muted: #a1a1aa;
+    --color-heading: #f9fafb;
+    --color-primary: #ef4444;
+    --color-primary-hover: #dc2626;
+    --color-border: #3f3f46;
+    --color-input-border: #52525b;
+    --color-danger: #f87171;
+    --color-danger-bg: #450a0a;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 /* --- Reseteo Base --- */
@@ -149,7 +149,7 @@ form {
 label {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #475569;
+    color: #d4d4d8;
 }
 
 input,
@@ -174,7 +174,7 @@ textarea {
 input:focus,
 textarea:focus {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
 }
 
 /* --- Botones --- */
@@ -210,7 +210,7 @@ textarea:focus {
 
 .btn-cancelar {
     background-color: var(--color-border);
-    color: #475569;
+    color: #d4d4d8;
 }
 
 .btn-cancelar:hover {
@@ -267,8 +267,8 @@ textarea:focus {
 .producto small {
     display: inline-block;
     font-size: 0.78rem;
-    color: #94a3b8;
-    background-color: #ffffff;
+    color: #a1a1aa;
+    background-color: #080808;
     padding: 3px 8px;
     border-radius: 4px;
     border: 1px solid var(--color-border);
@@ -294,7 +294,7 @@ textarea:focus {
 
 .btn-editar {
     background-color: var(--color-border);
-    color: #334155;
+    color: #e4e4e7;
 }
 
 .btn-editar:hover {
@@ -307,12 +307,12 @@ textarea:focus {
 }
 
 .btn-eliminar:hover {
-    background-color: #fca5a5;
+    background-color: #7f1d1d;
 }
 
 /* --- Pie de Página (Footer) --- */
 .footer {
-    background-color: var(--color-heading);
+    background-color: #000000;
     color: #94a3b8;
     padding: 20px 0;
     margin-top: auto;

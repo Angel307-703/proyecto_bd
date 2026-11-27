@@ -10,8 +10,8 @@
 
 body {
     font-family: 'Poppins', Arial, sans-serif;
-    background-color: #f1f5f9;
-    color: #1e293b;
+    background-color: #000000;
+    color: #f3f4f6;
     line-height: 1.6;
     min-height: 100vh;
     display: flex;
@@ -25,10 +25,14 @@ body {
     padding: 0 20px;
 }
 
+#inicio {
+    max-width: 1440px;
+}
+
 /* --- Barra de Navegación (Navbar) --- */
 .navbar {
-    background-color: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background-color: #000000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -45,11 +49,11 @@ body {
     font-size: 1.3rem;
     font-weight: 700;
     text-decoration: none;
-    color: #1e293b;
+    color: #f3f4f6;
 }
 
 .logo strong {
-    color: #2563eb;
+    color: #ef4444;
 }
 
 .nav-links {
@@ -59,13 +63,13 @@ body {
 
 .nav-links a {
     text-decoration: none;
-    color: #64748b;
+    color: #a1a1aa;
     font-weight: 500;
     transition: color 0.2s;
 }
 
 .nav-links a:hover {
-    color: #2563eb;
+    color: #f87171;
 }
 
 /* --- Contenido Principal --- */
@@ -81,18 +85,18 @@ main {
 
 .encabezado-principal h1 {
     font-size: 2rem;
-    color: #0f172a;
+    color: #f9fafb;
 }
 
 .encabezado-principal p {
-    color: #64748b;
+    color: #a1a1aa;
     font-size: 1rem;
 }
 
 /* --- Layout del Panel (Formulario + Lista) --- */
 .panel-tienda {
     display: grid;
-    grid-template-columns: 360px 1fr;
+    grid-template-columns: minmax(360px, 0.4fr) minmax(0, 1fr);
     gap: 25px;
     align-items: start;
     margin-bottom: 35px;
@@ -100,17 +104,17 @@ main {
 
 /* Tarjeta contenedora blanca */
 .tarjeta {
-    background-color: #ffffff;
+    background-color: #080808;
     border-radius: 12px;
     padding: 25px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .tarjeta h2 {
     font-size: 1.25rem;
-    color: #1e293b;
+    color: #f3f4f6;
     margin-bottom: 18px;
-    border-bottom: 2px solid #e2e8f0;
+    border-bottom: 2px solid #3f3f46;
     padding-bottom: 8px;
 }
 
@@ -127,10 +131,32 @@ form {
     gap: 6px;
 }
 
+.vista-previa-contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    overflow: hidden;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    background-color: #111111;
+}
+
+.vista-previa-contenedor img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
 label {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #475569;
+    color: #d4d4d8;
 }
 
 input,
@@ -138,16 +164,18 @@ textarea {
     font-family: inherit;
     font-size: 0.95rem;
     padding: 10px 12px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #52525b;
     border-radius: 8px;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: #080808;
+    color: #f3f4f6;
 }
 
 input:focus,
 textarea:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
 }
 
 /* Botones */
@@ -173,44 +201,44 @@ textarea:focus {
 
 .btn-guardar {
     flex: 1;
-    background-color: #2563eb;
+    background-color: #ef4444;
     color: #ffffff;
 }
 
 .btn-guardar:hover {
-    background-color: #1d4ed8;
+    background-color: #dc2626;
 }
 
 .btn-cancelar {
-    background-color: #e2e8f0;
-    color: #475569;
+    background-color: #27272a;
+    color: #d4d4d8;
 }
 
 .btn-cancelar:hover {
-    background-color: #cbd5e1;
+    background-color: #3f3f46;
 }
 
 .btn-contacto {
-    background-color: #0f172a;
+    background-color: #18181b;
     color: #ffffff;
     align-self: flex-start;
     padding: 10px 24px;
 }
 
 .btn-contacto:hover {
-    background-color: #334155;
+    background-color: #27272a;
 }
 
 /* --- Tarjetas de Producto --- */
 .lista-productos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
 }
 
 .producto {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background-color: #111111;
+    border: 1px solid #3f3f46;
     border-radius: 10px;
     padding: 16px;
     display: flex;
@@ -219,19 +247,34 @@ textarea:focus {
     gap: 12px;
 }
 
+.producto-imagen-box {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #18181b;
+}
+
+.producto-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .producto h3 {
     font-size: 1.05rem;
-    color: #0f172a;
+    color: #f9fafb;
 }
 
 .producto p {
     font-size: 0.9rem;
-    color: #64748b;
+    color: #a1a1aa;
 }
 
 .producto-precio {
     font-weight: 700;
-    color: #2563eb;
+    color: #f87171;
     font-size: 1.1rem !important;
 }
 
@@ -252,21 +295,21 @@ textarea:focus {
 }
 
 .btn-editar {
-    background-color: #e2e8f0;
-    color: #334155;
+    background-color: #27272a;
+    color: #e4e4e7;
 }
 
 .btn-editar:hover {
-    background-color: #cbd5e1;
+    background-color: #3f3f46;
 }
 
 .btn-eliminar {
-    background-color: #fee2e2;
-    color: #dc2626;
+    background-color: #450a0a;
+    color: #f87171;
 }
 
 .btn-eliminar:hover {
-    background-color: #fca5a5;
+    background-color: #7f1d1d;
 }
 
 /* --- Sección Contacto --- */
@@ -275,7 +318,7 @@ textarea:focus {
 }
 
 .subtitulo-contacto {
-    color: #64748b;
+    color: #a1a1aa;
     font-size: 0.9rem;
     margin-bottom: 15px;
 }
@@ -288,12 +331,18 @@ textarea:focus {
 
 /* --- Pie de Página (Footer) --- */
 .footer {
-    background-color: #0f172a;
-    color: #94a3b8;
+    background-color: #000000;
+    color: #a1a1aa;
     padding: 20px 0;
     margin-top: auto;
     text-align: center;
     font-size: 0.9rem;
+}
+
+@media (max-width: 1200px) {
+    .lista-productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 /* --- Responsive --- */
@@ -320,5 +369,11 @@ textarea:focus {
         width: 100%;
         justify-content: space-around;
         gap: 12px;
+    }
+}
+
+@media (max-width: 520px) {
+    .lista-productos {
+        grid-template-columns: 1fr;
     }
 }
