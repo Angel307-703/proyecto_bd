@@ -1,5 +1,5 @@
 /* =========================================================
-   resenas.css — Estilos para el Módulo de Reseñas
+   resenas.css — Estilos para el Módulo de Reseñas (tema oscuro)
    ========================================================= */
 
 :root {
@@ -13,9 +13,12 @@
     --color-primary-hover: #dc2626;
     --color-border: #3f3f46;
     --color-input-border: #52525b;
-    --color-danger: #f87171;
-    --color-danger-bg: #450a0a;
     --color-star: #f59e0b;
+    --color-danger-bg: #450a0a;
+    --color-danger-text: #f87171;
+    --color-ok-bg: #052e16;
+    --color-ok-text: #86efac;
+    --color-ok-line: #22c55e;
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
@@ -138,7 +141,7 @@ main {
     color: var(--color-text-muted);
 }
 
-/* --- Panel --- */
+/* --- Panel (formulario + lista) --- */
 .panel-tienda {
     display: grid;
     grid-template-columns: 360px 1fr;
@@ -178,10 +181,11 @@ form {
 label {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #d4d4d8;
+    color: var(--color-text-muted);
 }
 
 input[type="text"],
+select,
 textarea {
     font-family: inherit;
     font-size: 0.95rem;
@@ -190,9 +194,14 @@ textarea {
     border-radius: 8px;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
-    background-color: var(--color-surface);
+    background-color: var(--color-surface-alt);
     color: var(--color-text-main);
     width: 100%;
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+    color: #71717a;
 }
 
 textarea {
@@ -201,48 +210,30 @@ textarea {
 }
 
 input[type="text"]:focus,
+select:focus,
 textarea:focus {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
 }
 
-/* --- Estrellas (selector) --- */
-.estrellas-input {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: flex-end;
-    gap: 4px;
-}
-
-.estrellas-input input {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-}
-
-.estrellas-input label {
-    font-size: 2rem;
-    line-height: 1;
-    color: var(--color-input-border);
+/* --- Menú desplegable (calificación) --- */
+select {
+    appearance: none;
+    -webkit-appearance: none;
     cursor: pointer;
-    transition: color 0.15s, transform 0.1s;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ef4444' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
 }
 
-.estrellas-input label:hover,
-.estrellas-input label:hover ~ label,
-.estrellas-input input:checked ~ label {
-    color: var(--color-star);
+select:invalid {
+    color: #71717a;
 }
 
-.estrellas-input label:hover {
-    transform: scale(1.15);
-}
-
-.estrellas-input input:focus-visible + label {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-    border-radius: 4px;
+select option {
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-main);
 }
 
 /* --- Botones --- */
@@ -264,6 +255,7 @@ textarea:focus {
 .acciones-form {
     display: flex;
     gap: 10px;
+    margin-top: 10px;
 }
 
 .btn-guardar {
@@ -286,13 +278,13 @@ textarea:focus {
 }
 
 /* --- Tarjetas de reseñas --- */
-.lista-productos {
+.lista-resenas {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 15px;
 }
 
-.producto {
+.resena {
     background-color: var(--color-surface-alt);
     border: 1px solid var(--color-border);
     border-radius: 10px;
@@ -301,15 +293,16 @@ textarea:focus {
     flex-direction: column;
     justify-content: space-between;
     gap: 12px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.producto:hover {
+.resena:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    border-color: var(--color-primary);
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.12);
 }
 
-.producto h3 {
+.resena h3 {
     font-size: 1.05rem;
     color: var(--color-heading);
     word-break: break-word;
@@ -318,40 +311,94 @@ textarea:focus {
     margin-bottom: 6px;
 }
 
-.producto p {
+.resena p {
     font-size: 0.9rem;
     color: var(--color-text-muted);
     line-height: 1.5;
     word-break: break-word;
 }
 
-.producto p strong {
+.resena .estrellas {
+    color: var(--color-star);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.resena .comentario {
+    margin-top: 10px;
     color: var(--color-text-main);
 }
 
-.producto small {
+.resena .autor {
+    margin-top: 10px;
+}
+
+.resena .autor strong {
+    color: var(--color-text-main);
+}
+
+.resena small {
     display: inline-block;
     margin-top: 8px;
     font-size: 0.78rem;
-    color: #a1a1aa;
-    background-color: #080808;
+    color: #71717a;
+    background-color: var(--color-surface);
     padding: 3px 8px;
     border-radius: 4px;
     border: 1px solid var(--color-border);
 }
 
-/* Estrellas en la tarjeta */
-.estrellas {
-    color: var(--color-star) !important;
-    font-size: 1.2rem !important;
-    letter-spacing: 2px;
+/* --- Etiquetas destacadas --- */
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
 }
 
-.estrellas .vacia {
-    color: var(--color-input-border);
+.tag {
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger-text);
+    border: 1px solid #7f1d1d;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 2px 10px;
+    border-radius: 20px;
 }
 
-/* Acciones */
+/* --- Pros y Contras --- */
+.detalle {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border-left: 3px solid;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.detalle strong {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+}
+
+.detalle.pros {
+    background-color: var(--color-ok-bg);
+    border-color: var(--color-ok-line);
+    color: var(--color-ok-text);
+}
+
+.detalle.contras {
+    background-color: var(--color-danger-bg);
+    border-color: var(--color-primary);
+    color: #fca5a5;
+}
+
+/* --- Acciones de cada tarjeta --- */
 .acciones {
     display: flex;
     gap: 8px;
@@ -361,6 +408,7 @@ textarea:focus {
 .acciones button {
     flex: 1;
     padding: 8px;
+    font-family: inherit;
     font-size: 0.85rem;
     font-weight: 600;
     border: none;
@@ -380,11 +428,12 @@ textarea:focus {
 
 .btn-eliminar {
     background-color: var(--color-danger-bg);
-    color: var(--color-danger);
+    color: var(--color-danger-text);
 }
 
 .btn-eliminar:hover {
     background-color: #7f1d1d;
+    color: #ffffff;
 }
 
 /* --- Footer --- */
@@ -403,7 +452,7 @@ textarea:focus {
         grid-template-columns: 1fr;
     }
 
-    .lista-productos {
+    .lista-resenas {
         grid-template-columns: 1fr;
     }
 

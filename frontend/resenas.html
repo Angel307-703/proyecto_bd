@@ -1,122 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Tienda — Reseñas</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseñas</title>
 
-  <!-- Fuente moderna -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet" />
+    <!-- Fuente moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
 
-  <link rel="stylesheet" href="resenas.css" />
+    <link rel="stylesheet" href="resenas.css" />
 </head>
 
 <body>
-  <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
-  <header class="navbar">
-    <div class="contenedor nav-contenido">
-      <a href="inicio.html" class="logo"> Mi<strong>Tienda</strong></a>
-      <nav class="nav-links">
-        <a href="inicio.html">Inicio</a>
-        <a href="index.html#productos">Productos</a>
-        <a href="resenas.html">Reseñas</a>
-        <a href="contacto.html">Contacto</a>
-      </nav>
-    </div>
-  </header>
-   
-  
-  <!-- ===== CONTENIDO PRINCIPAL ===== -->
-  <main class="contenedor">
-    <div class="encabezado-principal">
-      <h1>Reseñas de Clientes</h1>
-      <p>Comparte tu opinión sobre nuestros productos</p>
-    </div>
-
-    <!-- Resumen -->
-    <div class="resumen">
-      <div class="resumen-item">
-        <span class="resumen-numero">5.0</span>
-        <span class="resumen-texto">Calificación promedio</span>
-      </div>
-      <div class="resumen-item">
-        <span class="resumen-numero">1</span>
-        <span class="resumen-texto">Reseñas totales</span>
-      </div>
-    </div>
-
-    <div class="panel-tienda">
-      <!-- SECCIÓN 1: Formulario -->
-      <section class="tarjeta">
-        <h2>Escribir Reseña</h2>
-
-        <form>
-          <div class="campo">
-            <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" placeholder="Escribe tu nombre" />
-          </div>
-
-          <div class="campo">
-            <label for="producto">Producto:</label>
-            <input type="text" id="producto" placeholder="Ej: Camiseta básica" />
-          </div>
-
-          <div class="campo">
-            <label>Calificación:</label>
-            <div class="estrellas-input">
-              <input type="radio" name="calificacion" id="est5" value="5" /><label for="est5" title="5 estrellas">★</label>
-              <input type="radio" name="calificacion" id="est4" value="4" /><label for="est4" title="4 estrellas">★</label>
-              <input type="radio" name="calificacion" id="est3" value="3" /><label for="est3" title="3 estrellas">★</label>
-              <input type="radio" name="calificacion" id="est2" value="2" /><label for="est2" title="2 estrellas">★</label>
-              <input type="radio" name="calificacion" id="est1" value="1" /><label for="est1" title="1 estrella">★</label>
-            </div>
-          </div>
-
-          <div class="campo">
-            <label for="comentario">Comentario:</label>
-            <textarea id="comentario" rows="4" placeholder="Cuéntanos tu experiencia..."></textarea>
-          </div>
-
-          <div class="acciones-form" style="margin-top: 15px;">
-            <button type="button" class="btn btn-guardar">Publicar Reseña</button>
-          </div>
-        </form>
-      </section>
-
-      <!-- SECCIÓN 2: Lista de reseñas -->
-      <section class="tarjeta">
-        <h2>Opiniones Recientes</h2>
-
-        <div class="lista-productos">
-          <div class="producto">
-            <div>
-              <h3>Camiseta básica</h3>
-              <p class="estrellas">★★★★★</p>
-              <p style="margin-top: 8px; color: #d4d4d8;">Excelente calidad, la tela es suave y llegó muy rápido.</p>
-              <p style="margin-top: 8px;"><strong>Juan Pérez</strong></p>
-              <small>25/11/2026, 8:10 a. m.</small>
-            </div>
-            <div class="acciones">
-              <button type="button" class="btn-editar">Editar</button>
-              <button type="button" class="btn-eliminar">Eliminar</button>
-            </div>
-          </div>
+    <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
+    <header class="navbar">
+        <div class="contenedor nav-contenido">
+            <a href="inicio.html" class="logo"> Mi<strong>Tienda</strong></a>
+            <nav class="nav-links">
+                <a href="inicio.html">Inicio</a>
+                <a href="index.html#productos">Productos</a>
+                <a href="resenas.html">Reseñas</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
         </div>
-      </section>
-    </div>
-  </main>
+    </header>
 
-  <!-- ===== PIE DE PÁGINA (FOOTER) ===== -->
-  <footer class="footer">
-    <div class="contenedor footer-contenido">
-      <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
-    </div>
-  </footer>
+    <!--CONTENIDO PRINCIPAL-->
+    <main class="contenedor">
+        <div class="encabezado-principal">
+            <h1>Reseñas y Opiniones de cliente</h1>
+            <p>Conoce la experiencia de nuestros compradores y comparte tu calificación</p>
+        </div>
 
+        <div class="panel-tienda">
+            <!--SECCION 1: Formulario CRUD de Reseñas-->
+            <section class="tarjeta" id="registroResena">
+                <h2 id="tituloFormularioResena">Registrar Reseña</h2>
+
+                <form id="formularioResena">
+                    <!--Campo oculto para almacenar el identificador en caso de edicion-->
+                    <input type="hidden" id="resenaId" value="" />
+
+                    <div class="campo">
+                        <label for="resenaProducto">Nombre del producto:</label>
+                        <input type="text" id="resenaProducto" placeholder="Ej: Teclado USB Ergonómico" required />
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenaNombre">Tu nombre:</label>
+                        <input type="text" id="resenaNombre" placeholder="Ej: Laura Martínez" required />
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenaCalificacion">Calificación (Estrellas):</label>
+                        <select id="resenaCalificacion" required>
+                            <option value="" disabled selected>Selecciona una calificación</option>
+                            <option value="5">★★★★★ (5 - Excelente)</option>
+                            <option value="4">★★★★☆ (4 - Muy Bueno)</option>
+                            <option value="3">★★★☆☆ (3 - Regular)</option>
+                            <option value="2">★★☆☆☆ (2 - Malo)</option>
+                            <option value="1">★☆☆☆☆ (1 - Muy Malo)</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenaEtiquetas">Etiquetas destacadas (separadas por coma):</label>
+                        <input type="text" id="resenaEtiquetas" placeholder="Ej: Envío rápido, Buena calidad, Reconocido">
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenasPros">Aspectos positivos (Pros):</label>
+                        <input type="text" id="resenasPros" placeholder="Ej: Excelente material y muy cómodo">
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenasContras">Aspectos a mejorar (Contras):</label>
+                        <input type="text" id="resenasContras" placeholder="Ej: El cable podría ser más largo">
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenaComentario">Opinión del cliente:</label>
+                        <textarea id="resenaComentario" rows="3" placeholder="Escribe tu experiencia con el producto..." required></textarea>
+                    </div>
+
+                    <div class="acciones-form">
+                        <button type="submit" id="btnGuardarResena" class="btn btn-guardar">Guardar Reseña</button>
+                        <button type="button" id="btnCancelarResena" class="btn btn-cancelar" style="display: none;">Cancelar</button>
+                    </div>
+                </form>
+            </section>
+
+            <!--SECCION 2: Lista de Reseñas-->
+            <section class="tarjeta" id="seccionListaResenas">
+                <h2>Opiniones Publicadas</h2>
+
+                <div id="listaResenas" class="lista-resenas">
+                    <!-- Las reseñas se cargarán dinámicamente -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== PIE DE PÁGINA (FOOTER) ===== -->
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+            <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
+        </div>
+    </footer>
 </body>
 
 </html>

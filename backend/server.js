@@ -205,6 +205,106 @@ app.delete("/productos/:id", (req, res) => {
   });
 });
 
+
+// ========================================================
+// RUTAS DE RESEÑAS DE PRODUCTOS (MONGODB - NoSQL)
+// ========================================================
+
+// 8. Obtener todas las reseñas (READ)
+app.get("/resenas", async (req, res) => {
+  try {
+    const resenas = await Resena.find().sort({ fecha: -1 });
+    res.json(resenas);
+  } catch (error) {
+    console.error("Error al obtener las reseñas:", error.message);
+    res.status(500).json({ error: "Error al obtener las reseñas" });
+  }
+});
+
+// Crear una nueva reseña (CREATE)
+app.post("/resenas", async (req, res) => {
+  try {
+    const { producto, cliente, calificacion, comentario, etiquetas, detalles } = req.body;
+
+    if (!producto || !cliente || !calificacion || !comentario) {
+      return res.status(400).json({ error: "Todos los campos obligatorios deben estar presentes" });
+    }
+
+    const nuevaResena = new Resena({
+      producto,
+      cliente,
+      calificacion: Number(calificacion),
+      comentario,
+      etiquetas: {
+        pros: detalles.pros || "",
+        contras: detalles.contras || ""
+      },
+    });
+    const resenaGuardada = await nuevaResena.save();
+
+    res.status(201).json({
+      mensaje: "Reseña creada correctamente",
+      id: resenaGuardada._id,
+      documento: resenaGuardada,
+    });
+  } catch (error) {
+    console.error("Error al crear la reseña:", error.message);
+    res.status(500).json({ error: "Error al crear la reseña" });
+  }
+});
+
+// 10. Actualizar una reseña existente por su _id (UPDATE)
+
+app.put("/reseñas/:id", async (req, res) => {
+    try {
+        const id = req.params.id;
+        const {producto, cliente, calificacion, comentario, etiquetas, detalles} = req.body;
+
+        const resenaActualizada = await Resena.findByidAndUpdate(
+            id,
+            {
+                producto,
+                cliente,
+                calificacion: Number(calificacion),
+                comentario,
+                etiquetas: Array.isArray(etiquetas) ? etiquetas: [],
+                detalles: {
+                    pros: detalles?.pros || "",
+                    contras: detalles?.contras || "",
+                },
+            },
+            {new: true, runValidators: true}
+        );
+        if (!resenaActualizada) {
+            return res.status(404).json({mensaje: "Reseña no encontrada"});
+        }
+
+        res.json({
+            mensaje: "Reseña actualizada correctamente",
+            documento: resenaActualizada,
+        });
+    } catch (error) {
+        console.error("Error al actualizar reseña:", error);
+        res.status(500).json({mensaje: "Error al actualizar la reseña"});
+    }
+});
+
+// 11. Eliminar una reseña por su _id (DELETE)
+app.delete("/resenas/:id", async(req, res) => {
+    try {
+        const id = req.params.id;
+        const resenaEliminada = await Resena.findByidAndDelete(id);
+
+        if (!resenaEliminada) {
+            return res.status(404).json({mensaje: "Reseña no encontrada"});
+        }
+        res.json({mensaje: "Reseña eliminada correctamente"});
+    } catch (error) {
+        console.error("Error al eliminar reseña:", error);
+        res.status(500).json({mensaje: "Error al eliminar la reseña"});
+    }
+});
+
 function validarContacto(body) {
   const { nombre, correo, asunto, mensaje } = body || {};
   const datos = [nombre, correo, asunto, mensaje];
