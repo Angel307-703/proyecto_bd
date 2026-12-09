@@ -13,17 +13,21 @@
         rel="stylesheet" />
 
     <link rel="stylesheet" href="resenas.css" />
+    <link rel="stylesheet" href="theme.css" />
 </head>
 
 <body>
     <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
     <header class="navbar">
         <div class="contenedor nav-contenido">
-            <a href="inicio.html" class="logo"> Mi<strong>Tienda</strong></a>
+            <a href="inicio.html" class="logo" aria-label="Mi Tienda, inicio">
+                <span class="logo-simbolo" aria-hidden="true">✦</span>
+                Mi<strong>Tienda</strong>
+            </a>
             <nav class="nav-links">
                 <a href="inicio.html">Inicio</a>
                 <a href="index.html#productos">Productos</a>
-                <a href="resenas.html">Reseñas</a>
+                <a href="resenas.html" aria-current="page">Reseñas</a>
                 <a href="contacto.html">Contacto</a>
             </nav>
         </div>

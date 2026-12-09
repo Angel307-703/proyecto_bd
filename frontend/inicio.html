@@ -13,15 +13,18 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="inicio.css" />
+  <link rel="stylesheet" href="theme.css" />
 </head>
 
-<body>
-  <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
+<body id="top">
   <header class="navbar">
     <div class="contenedor nav-contenido">
-      <a href="inicio.html" class="logo"> Mi<strong>Tienda</strong></a>
+      <a href="inicio.html" class="logo" aria-label="Mi Tienda, inicio">
+        <span class="logo-simbolo" aria-hidden="true">✦</span>
+        Mi<strong>Tienda</strong>
+      </a>
       <nav class="nav-links">
-        <a href="inicio.html">Inicio</a>
+        <a href="inicio.html" aria-current="page">Inicio</a>
         <a href="index.html#productos">Productos</a>
         <a href="resenas.html">Reseñas</a>
         <a href="contacto.html">Contacto</a>
@@ -29,68 +32,118 @@
     </div>
   </header>
 
-  <!-- ===== CONTENIDO PRINCIPAL ===== -->
   <main class="contenedor">
-
-    <!-- HERO -->
     <section class="hero">
-      <span class="etiqueta">Proyecto Formativo</span>
-      <h1>Bienvenido a Mi<strong>Tienda</strong></h1>
-      <p>Sistema para gestionar productos y mensajes de contacto, conectado a MySQL y Express.</p>
-      <div class="hero-acciones">
-        <a href="index.html" class="btn btn-guardar">Gestionar Productos</a>
-        <a href="contacto.html" class="btn btn-cancelar">Ir a Contacto</a>
+      <div class="hero-copy">
+        <span class="etiqueta"><span class="punto-brillo"></span> TU ESPACIO DIGITAL</span>
+        <p class="hero-kicker">Explora. Descubre. Comparte.</p>
+        <h1>Lo extraordinario<br />está en <span class="texto-gradiente">los detalles.</span></h1>
+        <p class="hero-descripcion">
+          Productos que inspiran, reseñas que orientan y un espacio para conectar.
+          Todo lo que buscas, en un solo lugar.
+        </p>
+        <div class="hero-acciones">
+          <a href="index.html#productos" class="btn btn-principal">
+            Explorar productos <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#modulos" class="btn btn-secundario">Descubrir la tienda</a>
+        </div>
+        <div class="hero-nota">
+          <span class="nota-icono" aria-hidden="true">✧</span>
+          <span>Una experiencia hecha para encontrar tu próximo favorito</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbita orbita-externa"></div>
+        <div class="orbita orbita-interna"></div>
+        <div class="visual-destello destello-uno">✦</div>
+        <div class="visual-destello destello-dos">✧</div>
+        <div class="visual-tarjeta">
+          <div class="visual-tarjeta-top">
+            <span class="visual-etiqueta">SELECCIÓN ESPECIAL</span>
+            <span class="visual-estrellas">★★★★★</span>
+          </div>
+          <div class="visual-objeto">
+            <div class="objeto-anillo"></div>
+            <div class="objeto-centro"><span>✦</span></div>
+          </div>
+          <div class="visual-tarjeta-footer">
+            <div>
+              <span class="visual-mini-label">TU PRÓXIMO DESCUBRIMIENTO</span>
+              <strong>Algo increíble te espera</strong>
+            </div>
+            <span class="visual-flecha">↗</span>
+          </div>
+        </div>
+        <div class="burbuja burbuja-arriba">★ <span>Favoritos</span></div>
+        <div class="burbuja burbuja-abajo"><span class="burbuja-punto"></span> Ideas frescas</div>
       </div>
     </section>
 
-    <!-- MÓDULOS -->
-    <div class="encabezado-principal">
-      <h2>¿Qué puedes hacer aquí?</h2>
-      <p>Accede rápidamente a los módulos del sistema</p>
-    </div>
+    <section class="seccion-modulos" id="modulos">
+      <div class="encabezado-seccion">
+        <div>
+          <span class="sobrelinea">TODO LO QUE NECESITAS</span>
+          <h2>Un mundo de posibilidades</h2>
+        </div>
+        <p>Elige por dónde empezar y haz tuyo el recorrido.</p>
+      </div>
 
-    <section class="modulos">
-      <article class="tarjeta modulo">
-        <div class="icono"></div>
-        <h3>Gestión de Productos</h3>
-        <p>Registra, edita y elimina productos con su precio y stock disponible.</p>
-        <a href="index.html" class="enlace-modulo">Ir a Productos →</a>
-      </article>
+      <div class="modulos">
+        <article class="modulo modulo-productos">
+          <div class="modulo-top">
+            <span class="icono icono-productos" aria-hidden="true">▦</span>
+            <span class="modulo-numero">01</span>
+          </div>
+          <h3>Productos</h3>
+          <p>Encuentra opciones únicas y descubre todo lo que tenemos para ti.</p>
+          <a href="index.html#productos" class="enlace-modulo">Explorar productos <span aria-hidden="true">↗</span></a>
+        </article>
 
-      <article class="tarjeta modulo">
-        <div class="icono"></div>
-        <h3>Centro de Contacto</h3>
-        <p>Envía y administra los mensajes recibidos desde el formulario de contacto.</p>
-        <a href="contacto.html" class="enlace-modulo">Ir a Contacto →</a>
-      </article>
+        <article class="modulo modulo-resenas">
+          <div class="modulo-top">
+            <span class="icono icono-resenas" aria-hidden="true">✧</span>
+            <span class="modulo-numero">02</span>
+          </div>
+          <h3>Reseñas</h3>
+          <p>Lee experiencias reales y comparte tu opinión con la comunidad.</p>
+          <a href="resenas.html" class="enlace-modulo">Ver reseñas <span aria-hidden="true">↗</span></a>
+        </article>
 
-      <article class="tarjeta modulo">
-        <div class="icono"></div>
-        <h3>Base de Datos MySQL</h3>
-        <p>Toda la información se guarda de forma segura mediante una API con Node.js y Express.</p>
-        <span class="enlace-modulo deshabilitado">Backend conectado</span>
-      </article>
+        <article class="modulo modulo-contacto">
+          <div class="modulo-top">
+            <span class="icono icono-contacto" aria-hidden="true">↗</span>
+            <span class="modulo-numero">03</span>
+          </div>
+          <h3>Contacto</h3>
+          <p>¿Tienes una pregunta? Estamos aquí para escucharte y ayudarte.</p>
+          <a href="contacto.html" class="enlace-modulo">Hablemos <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
     </section>
 
-    <!-- TECNOLOGÍAS -->
-    <section class="tarjeta tecnologias">
-      <h2>Tecnologías utilizadas</h2>
+    <section class="tecnologias">
+      <div class="tecnologias-texto">
+        <span class="sobrelinea">CONSTRUIDA CON</span>
+        <h2>Ideas brillantes,<br /><span class="texto-gradiente">tecnología confiable.</span></h2>
+      </div>
       <div class="lista-tec">
-        <span class="chip">HTML</span>
-        <span class="chip">CSS</span>
-        <span class="chip">JavaScript</span>
-        <span class="chip">Node.js</span>
-        <span class="chip">Express</span>
-        <span class="chip">MySQL</span>
+        <span class="chip"><span aria-hidden="true">◇</span> HTML</span>
+        <span class="chip"><span aria-hidden="true">✳</span> CSS</span>
+        <span class="chip"><span aria-hidden="true">⌘</span> JavaScript</span>
+        <span class="chip"><span aria-hidden="true">◉</span> Node.js</span>
+        <span class="chip"><span aria-hidden="true">⟡</span> Express</span>
+        <span class="chip"><span aria-hidden="true">▤</span> MySQL</span>
       </div>
     </section>
-
   </main>
 
-  <!-- ===== PIE DE PÁGINA (FOOTER) ===== -->
   <footer class="footer">
     <div class="contenedor footer-contenido">
-      <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
+      <a href="inicio.html" class="footer-logo">Mi<span>Tienda</span></a>
+      <p>&copy; 2026 Mi Tienda <span>·</span> Un espacio para descubrir algo nuevo.</p>
+      <a href="#top" class="volver-arriba">Volver arriba ↑</a>
     </div>
   </footer>
 </body>
