@@ -114,7 +114,7 @@
     // 1. Obtener y mostrar mensajes (READ)
     async function cargarMensajes() {
       try {
-        const respuesta = await fetch(`${API_URL}/contacto/mensajes`);
+        const respuesta = await fetch(`${API_URL}/contacto`);
         const contactos = await respuesta.json();
 
         contenedorLista.innerHTML = '';
@@ -139,10 +139,10 @@
           tarjeta.innerHTML = `
             <div>
               <h3>${escapeHtml(c.asunto)}</h3>
-              <p><strong>De:</strong> ${escapeHtml(c.nombre)} (${escapeHtml(c.correo)})</p>
+              <p><strong>De:</strong> ${escapeHtml(c.nombre)} (${escapeHtml(c.email)})</p>
               <p style="margin-top: 8px; color: #d4d4d8;">${escapeHtml(c.mensaje)}</p>
               <small style="color: #94a3b8; display: block; margin-top: 8px;">
-                ${c.fecha_creacion ? new Date(c.fecha_creacion).toLocaleString('es-CO') : ''}
+                ${c.fecha_registro ? new Date(c.fecha_registro).toLocaleString('es-CO') : ''}
               </small>
             </div>
             <div class="acciones" style="margin-top: 12px;">
@@ -169,14 +169,14 @@
       const id = inputId.value;
       const datos = {
         nombre: inputNombre.value.trim(),
-        correo: inputCorreo.value.trim(),
+        email: inputCorreo.value.trim(),
         asunto: inputAsunto.value.trim(),
         mensaje: inputMensaje.value.trim()
       };
 
       const esEdicion = Boolean(id);
       const url = esEdicion
-        ? `${API_URL}/contacto/mensajes/${id}`
+        ? `${API_URL}/contacto/${id}`
         : `${API_URL}/contacto`;
       const metodo = esEdicion ? 'PUT' : 'POST';
 
@@ -232,7 +232,7 @@
       if (!confirm('¿Seguro que deseas eliminar este mensaje?')) return;
 
       try {
-        const respuesta = await fetch(`${API_URL}/contacto/mensajes/${id}`, {
+        const respuesta = await fetch(`${API_URL}/contacto/${id}`, {
           method: 'DELETE'
         });
 

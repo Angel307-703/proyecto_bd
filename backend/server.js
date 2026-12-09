@@ -12,6 +12,26 @@ app.use(cors()); // Permitir peticiones desde el frontend
 // Ampliamos el límite a 10MB para permitir el envío de imágenes en Base64 hacia Cloudinary
 app.use(express.json({ limit: "10mb" }));
 
+const contactosTableReady = new Promise((resolve, reject) => {
+  const sql = `
+    CREATE TABLE IF NOT EXISTS mensajes_contacto (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      nombre VARCHAR(100) NOT NULL,
+      email VARCHAR(255) NOT NULL,
+      asunto VARCHAR(255) NOT NULL,
+      mensaje TEXT NOT NULL,
+      fecha_registro TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+  `;
+
+  conexion.query(sql, (error) => {
+    if (error) {
+      return reject(error);
+    }
+    resolve();
+  });
+});
+
 // Verificar al iniciar que la tabla 'productos' en MySQL tenga la columna 'imagen_url'
 conexion.query("SHOW COLUMNS FROM productos LIKE 'imagen_url'", (err, resultados) => {
   if (!err && Array.isArray(resultados) && resultados.length === 0) {
@@ -167,7 +187,28 @@ app.get("/contacto", (req, res) => {
   });
 });
 
-// 7. Eliminar un mensaje de contacto (DELETE)
+// 7. Actualizar un mensaje de contacto (UPDATE)
+app.put("/contacto/:id", (req, res) => {
+  const { nombre, email, asunto, mensaje } = req.body;
+
+  if (!nombre || !email || !asunto || !mensaje) {
+    return res.status(400).json({ mensaje: "Todos los campos son obligatorios" });
+  }
+
+  const sql =
+    "UPDATE mensajes_contacto SET nombre = ?, email = ?, asunto = ?, mensaje = ? WHERE id = ?";
+  const valores = [nombre, email, asunto, mensaje, req.params.id];
+
+  conexion.query(sql, valores, (error) => {
+    if (error) {
+      console.error("Error al actualizar mensaje de contacto:", error);
+      return res.status(500).json({ mensaje: "Error al actualizar el mensaje de contacto" });
+    }
+    res.json({ mensaje: "Mensaje actualizado correctamente" });
+  });
+});
+
+// 8. Eliminar un mensaje de contacto (DELETE)
 app.delete("/contacto/:id", (req, res) => {
   const id = req.params.id;
   const sql = "DELETE FROM mensajes_contacto WHERE id = ?";
@@ -283,15 +324,15 @@ app.delete("/resenas/:id", async (req, res) => {
   }
 });
 
-// Iniciar servidor en el puerto 3000
+// Iniciar el servidor cuando las dependencias de base de datos estén listas
 const PORT = process.env.PORT || 3000;
-conexionMongo
+Promise.all([conexionMongo, contactosTableReady])
   .then(() => {
     app.listen(PORT, () => {
       console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
     });
   })
   .catch((error) => {
-    console.error("Error al conectar con MongoDB:", error.message);
+    console.error("Error al inicializar la base de datos:", error.message);
     process.exit(1);
   });
