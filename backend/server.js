@@ -2,7 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const conexion = require("./db"); // Conexión MySQL creada en db.js
-const Resena = require("./mongo"); // Modelo MongoDB creado en mongo.js
+const { Resena, conexionMongo } = require("./mongo");
 const { subirImagenCloudinary } = require("./cloudinary"); // Servicio de imágenes Cloudinary
 
 const app = express();
@@ -285,6 +285,13 @@ app.delete("/resenas/:id", async (req, res) => {
 
 // Iniciar servidor en el puerto 3000
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
-});
+conexionMongo
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
+    });
+  })
+  .catch((error) => {
+    console.error("Error al conectar con MongoDB:", error.message);
+    process.exit(1);
+  });

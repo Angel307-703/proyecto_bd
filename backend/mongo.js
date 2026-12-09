@@ -6,17 +6,18 @@ const mongoose = require("mongoose");
 // En produccion (Mongo Atlas / Render) toma la variable MONGO_URi del .env
 
 const MONGO_URI =
-  process.env.MONGO_URI || "mongodb://127.0.0.1:27017/tienda_nosql";
+  process.env.MONGO_URI ||
+  (process.env.NODE_ENV === "production" ? null : "mongodb://127.0.0.1:27017/tienda_nosql");
 
-mongoose
-  .connect(MONGO_URI)
-  .then(() => {
-    const modo = process.env.MONGO_URI ? "MongoDB Atlas" : "MongoDB Local";
-    console.log(`Conexión exitosa con la BD de NoSql: ${modo}`);
-  })
-  .catch((error) => {
-    console.error("Error al conectar con MongoDB", error.message);
-  });
+const conexionMongo = (async () => {
+  if (!MONGO_URI) {
+    throw new Error("La variable MONGO_URI es obligatoria en producción.");
+  }
+
+  await mongoose.connect(MONGO_URI);
+  const modo = process.env.MONGO_URI ? "MongoDB Atlas" : "MongoDB Local";
+  console.log(`Conexión exitosa con la BD de NoSql: ${modo}`);
+})();
 
 // 2. Definir el Esquema y modelo NoSql (Coleccion: "resenas")
 
@@ -59,4 +60,4 @@ const resenaSchema = new mongoose.Schema({
 // Creamos el modelo resenas que apuntará a la conexion de mongos
 const Resena = mongoose.model("Resena", resenaSchema, "resena");
 
-module.exports = Resena;
+module.exports = { Resena, conexionMongo };
